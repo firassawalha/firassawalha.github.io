@@ -16,10 +16,22 @@
       });
       return best;
     }
+    function visible() {
+      // which slides sit fully inside the frame; the rest are hidden so nothing is cut at the edges
+      var l = track.scrollLeft, r = l + track.clientWidth, list = [];
+      slides.forEach(function (s, i) {
+        var a = s.offsetLeft - track.offsetLeft, b = a + s.offsetWidth;
+        var full = a >= l - 2 && b <= r + 2;
+        s.classList.toggle('off', !full);
+        if (full) list.push(i);
+      });
+      return list;
+    }
     function atEnd() { return track.scrollLeft + track.clientWidth >= track.scrollWidth - 4; }
     function update() {
-      var i = atEnd() ? slides.length - 1 : index();
-      cur.textContent = i + 1;
+      var v = visible();
+      var first = v.length ? v[0] : index(), last = v.length ? v[v.length - 1] : first;
+      cur.textContent = (last > first ? (first + 1) + '–' + (last + 1) : first + 1);
       prev.disabled = track.scrollLeft <= 4;
       next.disabled = atEnd();
     }
@@ -27,11 +39,26 @@
       i = Math.max(0, Math.min(slides.length - 1, i));
       track.scrollTo({ left: slides[i].offsetLeft - track.offsetLeft, behavior: still ? 'auto' : 'smooth' });
     }
-    prev.addEventListener('click', function () { go(index() - 1); });
-    next.addEventListener('click', function () { go(index() + 1); });
+    function step(dir) {
+      var v = visible();
+      if (!v.length) { go(index() + dir); return; }
+      if (dir > 0) { go(v[v.length - 1] + 1); return; }
+      // back: find the earliest slide whose page still fits ending at the current first one
+      var first = v[0], w = track.clientWidth, start = first - 1, sum = 0;
+      if (start < 0) return;
+      var gap = 14;
+      for (var i = first - 1; i >= 0; i--) {
+        sum += slides[i].offsetWidth + (sum ? gap : 0);
+        if (sum > w + 2) break;
+        start = i;
+      }
+      go(start);
+    }
+    prev.addEventListener('click', function () { step(-1); });
+    next.addEventListener('click', function () { step(1); });
     track.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowRight') { e.preventDefault(); go(index() + 1); }
-      if (e.key === 'ArrowLeft') { e.preventDefault(); go(index() - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
     });
     var raf = 0;
     track.addEventListener('scroll', function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); }, { passive: true });
