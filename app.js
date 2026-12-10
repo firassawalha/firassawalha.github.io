@@ -12,6 +12,11 @@
     function layout() {
       var keep = slides[(screens[at] || [0])[0]] ? (screens[at] || [0])[0] : 0;
       slides.forEach(function (s) { s.hidden = false; });
+      track.style.height = '';
+      var tallest = 0;
+      slides.forEach(function (s) { tallest = Math.max(tallest, s.getBoundingClientRect().height); });
+      // one fixed height for the whole carousel, so the arrows stay in the same place on every page
+      track.style.height = Math.ceil(tallest) + 'px';
       var w = track.clientWidth, gap = parseFloat(getComputedStyle(track).columnGap) || 14;
       screens = []; var row = [], sum = 0;
       slides.forEach(function (s, i) {
