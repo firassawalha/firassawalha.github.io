@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Firas Sawalha, 3D artist and designer</title>
+<meta name="claude:search" content="A personal portfolio website for a 3D artist, motion designer and graphic designer. Visitors scroll through short-film stills, characters, environments, product renders, logo animation, event identity, posters and social media posts, filter projects by discipline and open images full screen. Plain render-grey page with large condensed black type. Also called a showreel site or design portfolio.">
+<meta name="description" content="Portfolio of Firas Sawalha, a 3D artist, motion designer and graphic designer from Jordan.">
+<meta property="og:title" content="Firas Sawalha, 3D artist and designer">
+<meta property="og:description" content="Short films, characters, environments, product renders, motion and graphic design.">
+<meta property="og:image" content="img/whispers-1.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23d5d6d3'/%3E%3Ctext x='4' y='26' font-family='Arial Narrow,Arial' font-weight='700' font-size='26'%3EF%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Archivo";src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{
+  --ground:#d5d6d3;   /* render grey */
+  --raised:#e2e3e0;
+  --ink:#000;
+  --ink-2:#3b3c3a;
+  --rule:#9fa09d;
+  --gap:10px;
+  --pad:clamp(16px,3.2vw,44px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:"Archivo",Arial,sans-serif;font-variation-settings:"wdth" 100;font-size:17px;line-height:1.5}
+img,video{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--ground);padding:8px 12px}
+.skip:focus{left:8px;top:8px;z-index:20}
+
+/* top bar */
+.bar{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px var(--pad);position:sticky;top:0;z-index:5;background:var(--ground)}
+.bar .me{font-weight:700;text-decoration:none}
+.bar nav{display:flex;gap:22px}
+.bar nav a{text-decoration:none}
+.bar nav a:hover{text-decoration:underline}
+
+/* the name: the one loud thing */
+.name{margin:clamp(24px,6vw,80px) var(--pad) 0;font-weight:800;font-variation-settings:"wdth" 62;font-size:clamp(40px,calc((100vw - 2 * var(--pad)) / 4.55),400px);line-height:.8;letter-spacing:-.02em;white-space:nowrap}
+.intro{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gap);padding:clamp(22px,3vw,40px) var(--pad) 0}
+.intro p{grid-column:1 / span 6;margin:0;font-size:clamp(19px,1.7vw,24px);line-height:1.38;max-width:34em}
+.intro .reach{grid-column:9 / span 4;font-size:17px;align-self:end}
+.intro .reach a{display:block;width:max-content}
+
+/* index */
+.work-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px;padding:clamp(56px,8vw,110px) var(--pad) 14px}
+.work-head h2{margin:0;font-size:17px;font-weight:700}
+.filters{display:flex;flex-wrap:wrap;gap:6px}
+.filters button{font:inherit;font-size:15px;background:transparent;color:var(--ink);border:1px solid var(--ink);border-radius:999px;padding:4px 14px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--ground)}
+.index{list-style:none;margin:0 var(--pad);padding:0;border-top:1px solid var(--ink)}
+.index a{display:grid;grid-template-columns:6fr 4fr 2fr;gap:var(--gap);padding:9px 0;border-bottom:1px solid var(--rule);text-decoration:none}
+.index a:hover{background:var(--raised)}
+.index .t{font-weight:600}
+.index .k,.index .c{color:var(--ink-2)}
+.index li[hidden]{display:none}
+
+/* projects */
+.project{padding:clamp(64px,9vw,128px) var(--pad) 0;scroll-margin-top:40px}
+.project[hidden]{display:none}
+.ph{display:grid;grid-template-columns:repeat(12,1fr);gap:4px var(--gap);margin-bottom:18px;align-items:baseline}
+.ph h2{grid-column:1 / span 7;margin:0;font-weight:800;font-variation-settings:"wdth" 62;font-size:clamp(40px,5.6vw,84px);line-height:.92;letter-spacing:-.01em}
+.ph .kind{grid-column:9 / span 4;margin:0;color:var(--ink-2)}
+.ph .desc{grid-column:1 / span 6;margin:10px 0 0;max-width:36em}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gap);align-items:start}
+.grid figure{margin:0;min-width:0}
+.s2{grid-column:span 2}.s3{grid-column:span 3}.s4{grid-column:span 4}.s5{grid-column:span 5}
+.s6{grid-column:span 6}.s8{grid-column:span 8}.s12{grid-column:span 12}
+.grid figure.fill{align-self:stretch;position:relative;min-height:120px}
+.grid figure.fill > *{position:absolute;inset:0;width:100%;height:100%}
+.grid figure.fill img,.grid figure.fill video{width:100%;height:100%;object-fit:contain}
+.zoom{all:unset;display:block;cursor:zoom-in;width:100%}
+.zoom:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.zoom img{width:100%}
+figcaption{font-size:14px;color:var(--ink-2);padding-top:5px}
+video{width:100%;background:#000}
+
+/* about */
+.about{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gap);padding:clamp(80px,11vw,160px) var(--pad) 0;scroll-margin-top:40px}
+.about h2{grid-column:1 / -1;margin:0 0 14px;font-weight:800;font-variation-settings:"wdth" 62;font-size:clamp(40px,5.6vw,84px);line-height:.92}
+.about .photo{grid-column:1 / span 3;margin:0}
+.about .bio{grid-column:5 / span 5}
+.about .bio p{margin:0 0 1em;max-width:34em}
+.about dl{margin:28px 0 0;display:grid;grid-template-columns:9em 1fr;gap:8px 16px;border-top:1px solid var(--ink);padding-top:12px}
+.about dt{font-weight:600}
+.about dd{margin:0}
+.about dd p{margin:0}
+
+/* contact */
+.contact{padding:clamp(80px,11vw,160px) var(--pad) clamp(40px,6vw,80px);scroll-margin-top:40px}
+.contact h2{margin:0 0 10px;font-size:17px;font-weight:700}
+.contact .mail{font-weight:800;font-variation-settings:"wdth" 62;font-size:clamp(38px,8.4vw,140px);line-height:.95;letter-spacing:-.01em;word-break:break-all}
+.contact .other{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:22px}
+footer{display:flex;justify-content:space-between;gap:12px;padding:16px var(--pad) 22px;border-top:1px solid var(--ink);margin:0 var(--pad);padding-left:0;padding-right:0;font-size:14px;color:var(--ink-2)}
+
+/* viewer */
+dialog.viewer{border:0;padding:0;margin:0;max-width:none;max-height:none;width:100vw;height:100dvh;background:rgba(213,214,211,.97);color:var(--ink)}
+dialog.viewer::backdrop{background:transparent}
+.viewer .stage{display:grid;grid-template-rows:auto 1fr auto;height:100%;padding:14px var(--pad)}
+.viewer .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.viewer img{max-width:100%;max-height:100%;width:auto;height:auto;margin:auto;object-fit:contain;align-self:center;justify-self:center;min-height:0}
+.viewer .imgwrap{min-height:0;display:grid;place-items:center;padding:12px 0}
+.viewer .imgwrap img{max-height:calc(100dvh - 120px)}
+.viewer button{font:inherit;background:transparent;border:1px solid var(--ink);border-radius:999px;padding:4px 14px;cursor:pointer;color:var(--ink)}
+.viewer .nav{display:flex;gap:8px;justify-content:flex-end}
+
+@media (max-width:820px){
+  .intro p,.intro .reach{grid-column:1 / -1}
+  .intro .reach{margin-top:10px}
+  .index a{grid-template-columns:1fr auto}
+  .index .c{display:none}
+  .ph h2,.ph .desc{grid-column:1 / -1}
+  .ph .kind{grid-column:1 / -1;order:-1}
+  .s2,.s3{grid-column:span 6}
+  .s4,.s5,.s6,.s8{grid-column:span 12}
+  .grid figure.fill{min-height:0}
+  .grid figure.fill > *{position:static;height:auto}
+  .grid figure.fill img,.grid figure.fill video{height:auto}
+  .about .photo{grid-column:1 / span 6}
+  .about .bio{grid-column:1 / -1;margin-top:18px}
+  .about dl{grid-template-columns:1fr}
+  .about dt{margin-top:8px}
+}
+@media (max-width:520px){
+  .bar nav{gap:14px}
+  .bar .me{display:none}
+  .bar{justify-content:flex-end}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#work">Skip to work</a>
+<div class="bar">
+  <a class="me" href="#top">Firas Sawalha</a>
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</div>
+<main id="top">
+  <h1 class="name">Firas Sawalha</h1>
+  <div class="intro">
+    <p>I’m a 3D artist and designer from Jordan. I make short films, characters, environments and product renders, and I design identities, posters and social media for events and brands.</p>
+    <div class="reach">
+      <a href="mailto:firassawalha12@gmail.com">firassawalha12@gmail.com</a>
+      <a href="tel:+962789927639">+962 7 8992 7639</a>
+    </div>
+  </div>
+
+  <div class="work-head" id="work">
+    <h2>Work</h2>
+    <div class="filters" role="group" aria-label="Show projects">
+      <button type="button" data-f="all" aria-pressed="true">All</button>
+      <button type="button" data-f="3d" aria-pressed="false">3D</button>
+      <button type="button" data-f="motion" aria-pressed="false">Motion</button>
+      <button type="button" data-f="graphic" aria-pressed="false">Graphic design</button>
+    </div>
+  </div>
+  <ul class="index">
+<li data-cats="3d motion"><a href="#whispers"><span class="t">Whispers of Jealousy</span><span class="k">CGI short film</span><span class="c">3D, Motion</span></a></li>
+<li data-cats="3d"><a href="#leia"><span class="t">Leia</span><span class="k">Character design</span><span class="c">3D</span></a></li>
+<li data-cats="3d"><a href="#room"><span class="t">A teenager’s room</span><span class="k">Environment design</span><span class="c">3D</span></a></li>
+<li data-cats="3d motion"><a href="#handala"><span class="t">Handala</span><span class="k">CGI short film</span><span class="c">3D, Motion</span></a></li>
+<li data-cats="3d"><a href="#atat"><span class="t">AT-AT</span><span class="k">Hard-surface model</span><span class="c">3D</span></a></li>
+<li data-cats="3d"><a href="#inferno"><span class="t">Inferno-105</span><span class="k">Creature concept</span><span class="c">3D</span></a></li>
+<li data-cats="3d"><a href="#boba"><span class="t">Boba</span><span class="k">Product visualization</span><span class="c">3D</span></a></li>
+<li data-cats="3d"><a href="#game"><span class="t">Cartoonish game environment</span><span class="k">Environment design</span><span class="c">3D</span></a></li>
+<li data-cats="motion"><a href="#esn-motion"><span class="t">ESN Jordan logo reveal</span><span class="k">Logo animation</span><span class="c">Motion</span></a></li>
+<li data-cats="3d motion"><a href="#tests"><span class="t">Render tests</span><span class="k">Look-dev and motion tests</span><span class="c">3D, Motion</span></a></li>
+<li data-cats="graphic"><a href="#space-apps"><span class="t">NASA Space Apps Challenge, Ar-Ramtha 2026</span><span class="k">Event identity</span><span class="c">Graphic design</span></a></li>
+<li data-cats="graphic"><a href="#esn-posts"><span class="t">ESN Jordan posts</span><span class="k">Social media</span><span class="c">Graphic design</span></a></li>
+<li data-cats="graphic"><a href="#posters"><span class="t">Posters</span><span class="k">Print</span><span class="c">Graphic design</span></a></li>
+<li data-cats="graphic"><a href="#upper"><span class="t">Upper</span><span class="k">App design, 2021 to 2022</span><span class="c">Graphic design</span></a></li>
+<li data-cats="graphic"><a href="#sweet"><span class="t">Sweet store logo</span><span class="k">Logo design</span><span class="c">Graphic design</span></a></li>
+  </ul>
+
+<section class="project" id="whispers" data-cats="3d motion" aria-labelledby="whispers-h"><header class="ph"><h2 id="whispers-h">Whispers of Jealousy</h2><p class="kind">CGI short film</p><p class="desc">A CGI short film by me. Stills from the film and its poster.</p></header><div class="grid"><figure class="s12"><button type="button" class="zoom" aria-label="Enlarge: Whispers of Jealousy, film still"><img src="img/whispers-1.webp" alt="Whispers of Jealousy, film still" width="1280" height="720" loading="lazy" decoding="async"></button></figure><figure class="s4 fill"><button type="button" class="zoom" aria-label="Enlarge: Whispers of Jealousy, poster"><img src="img/whispers-poster.webp" alt="Whispers of Jealousy, poster" width="1120" height="1600" loading="lazy" decoding="async"></button></figure><figure class="s8"><button type="button" class="zoom" aria-label="Enlarge: Whispers of Jealousy, close-up of Leia"><img src="img/whispers-2.webp" alt="Whispers of Jealousy, close-up of Leia" width="800" height="450" loading="lazy" decoding="async"></button></figure></div></section>
+<section class="project" id="leia" data-cats="3d" aria-labelledby="leia-h"><header class="ph"><h2 id="leia-h">Leia</h2><p class="kind">Character design</p><p class="desc">An eleven-year-old character, taken from model to texturing to final render. Textures at 2048 × 2048.</p></header><div class="grid"><figure class="s4"><button type="button" class="zoom" aria-label="Enlarge: Leia, untextured model"><img src="img/leia-model.webp" alt="Leia, untextured model" width="800" height="800" loading="lazy" decoding="async"></button><figcaption>Model</figcaption></figure><figure class="s4"><button type="button" class="zoom" aria-label="Enlarge: Leia, texturing pass"><img src="img/leia-texture.webp" alt="Leia, texturing pass" width="800" height="800" loading="lazy" decoding="async"></button><figcaption>Texturing</figcaption></figure><figure class="s4"><button type="button" class="zoom" aria-label="Enlarge: Leia, final render"><img src="img/leia-final.webp" alt="Leia, final render" width="800" height="800" loading="lazy" decoding="async"></button><figcaption>Final</figcaption></figure></div></section>
+<section class="project" id="room" data-cats="3d" aria-labelledby="room-h"><header class="ph"><h2 id="room-h">A teenager’s room</h2><p class="kind">Environment design</p><p class="desc">A teenager’s room, lit for day and for night.</p></header><div class="grid"><figure class="s6"><button type="button" class="zoom" aria-label="Enlarge: The room in daylight"><img src="img/room-day.webp" alt="The room in daylight" width="800" height="450" loading="lazy" decoding="async"></button><figcaption>Day</figcaption></figure><figure class="s6"><button type="button" class="zoom" aria-label="Enlarge: The room at night"><img src="img/room-night.webp" alt="The room at night" width="800" height="450" loading="lazy" decoding="async"></button><figcaption>Night</figcaption></figure><figure class="s4"><button type="button" class="zoom" aria-label="Enlarge: The room, wide shot"><img src="img/room-1.webp" alt="The room, wide shot" width="800" height="450" loading="lazy" decoding="async"></button></figure><figure class="s4"><button type="button" class="zoom" aria-label="Enlarge: Posters and records on the ceiling"><img src="img/room-2.webp" alt="Posters and records on the ceiling" width="800" height="450" loading="lazy" decoding="async"></button></figure><figure class="s4"><button type="button" class="zoom" aria-label="Enlarge: Desk and record player"><img src="img/room-3.webp" alt="Desk and record player" width="800" height="450" loading="lazy" decoding="async"></button></figure></div></section>
+<section class="project" id="handala" data-cats="3d motion" aria-labelledby="handala-h"><header class="ph"><h2 id="handala-h">Handala</h2><p class="kind">CGI short film</p><p class="desc">A CGI short film by me. Stills from the film, and the Handala pendant I modeled for it.</p></header><div class="grid"><figure class="s4"><button type="button" class="zoom" aria-label="Enlarge: Handala, living room with embroidered frames"><img src="img/handala-1.webp" alt="Handala, living room with embroidered frames" width="800" height="450" loading="lazy" decoding="async"></button></figure><figure class="s4"><button type="button" class="zoom" aria-label="Enlarge: Handala, kitchen in morning light"><img src="img/handala-2.webp" alt="Handala, kitchen in morning light" width="800" height="450" loading="lazy" decoding="async"></button></figure><figure class="s4"><button type="button" class="zoom" aria-label="Enlarge: Handala, the pendant hanging by a keffiyeh"><img src="img/handala-3.webp" alt="Handala, the pendant hanging by a keffiyeh" width="800" height="450" loading="lazy" decoding="async"></button></figure><figure class="s4"><button type="button" class="zoom" aria-label="Enlarge: Handala, the eye pendant"><img src="img/handala-4.webp" alt="Handala, the eye pendant" width="800" height="450" loading="lazy" decoding="async"></button></figure><figure class="s4"><button type="button" class="zoom" aria-label="Enlarge: Handala, an eye through a broken wall"><img src="img/handala-5.webp" alt="Handala, an eye through a broken wall" width="800" height="450" loading="lazy" decoding="async"></button></figure><figure class="s4"><button type="button" class="zoom" aria-label="Enlarge: Handala, rubble in soft focus"><img src="img/handala-6.webp" alt="Handala, rubble in soft focus" width="800" height="450" loading="lazy" decoding="async"></button></figure><figure class="s3"><button type="button" class="zoom" aria-label="Enlarge: Handala pendant, color"><img src="img/handala-model-1.webp" alt="Handala pendant, color" width="800" height="800" loading="lazy" decoding="async"></button></figure><figure class="s3"><button type="button" class="zoom" aria-label="Enlarge: Handala pendant, pink ceramic"><img src="img/handala-model-2.webp" alt="Handala pendant, pink ceramic" width="800" height="800" loading="lazy" decoding="async"></button></figure><figure class="s3"><button type="button" class="zoom" aria-label="Enlarge: Handala pendant, clay"><img src="img/handala-model-3.webp" alt="Handala pendant, clay" width="800" height="800" loading="lazy" decoding="async"></button></figure><figure class="s3"><button type="button" class="zoom" aria-label="Enlarge: Handala pendant with the film title"><img src="img/handala-model-4.webp" alt="Handala pendant with the film title" width="799" height="799" loading="lazy" decoding="async"></button></figure></div></section>
+<section class="project" id="atat" data-cats="3d" aria-labelledby="atat-h"><header class="ph"><h2 id="atat-h">AT-AT</h2><p class="kind">Hard-surface model</p><p class="desc">A fan concept inspired by the AT-AT walker from Star Wars, with a house on its back. Final render, poster, model passes and wireframe.</p></header><div class="grid"><figure class="s6"><button type="button" class="zoom" aria-label="Enlarge: AT-AT house walker, final render"><img src="img/atat-1.webp" alt="AT-AT house walker, final render" width="1120" height="1600" loading="lazy" decoding="async"></button></figure><figure class="s6"><button type="button" class="zoom" aria-label="Enlarge: AT-AT, poster"><img src="img/atat-poster.webp" alt="AT-AT, poster" width="560" height="800" loading="lazy" decoding="async"></button></figure><figure class="s4"><button type="button" class="zoom" aria-label="Enlarge: AT-AT, clay render"><img src="img/atat-2.webp" alt="AT-AT, clay render" width="800" height="800" loading="lazy" decoding="async"></button></figure><figure class="s4"><button type="button" class="zoom" aria-label="Enlarge: AT-AT, lit render"><img src="img/atat-3.webp" alt="AT-AT, lit render" width="800" height="800" loading="lazy" decoding="async"></button></figure><figure class="s4"><button type="button" class="zoom" aria-label="Enlarge: AT-AT, wireframe"><img src="img/atat-wire.webp" alt="AT-AT, wireframe" width="800" height="800" loading="lazy" decoding="async"></button><figcaption>Wireframe</figcaption></figure></div></section>
+<section class="project" id="inferno" data-cats="3d" aria-labelledby="inferno-h"><header class="ph"><h2 id="inferno-h">Inferno-105</h2><p class="kind">Creature concept</p><p class="desc">A personal creature concept that combines five animals.</p></header><div class="grid"><figure class="s12"><button type="button" class="zoom" aria-label="Enlarge: Inferno-105, final render"><img src="img/inferno-1.webp" alt="Inferno-105, final render" width="2000" height="1399" loading="lazy" decoding="async"></button></figure><figure class="s4 fill"><button type="button" class="zoom" aria-label="Enlarge: Inferno-105, poster"><img src="img/inferno-poster.webp" alt="Inferno-105, poster" width="559" height="799" loading="lazy" decoding="async"></button></figure><figure class="s4"><button type="button" class="zoom" aria-label="Enlarge: Inferno-105, front view"><img src="img/inferno-2.webp" alt="Inferno-105, front view" width="800" height="800" loading="lazy" decoding="async"></button></figure><figure class="s4"><button type="button" class="zoom" aria-label="Enlarge: Inferno-105, wireframe"><img src="img/inferno-wire.webp" alt="Inferno-105, wireframe" width="800" height="800" loading="lazy" decoding="async"></button><figcaption>Wireframe</figcaption></figure></div></section>
+<section class="project" id="boba" data-cats="3d" aria-labelledby="boba-h"><header class="ph"><h2 id="boba-h">Boba</h2><p class="kind">Product visualization</p><p class="desc">A series of animal-shaped boba cups, each with its own color palette, plus realistic renders of the plain cup.</p></header><div class="grid"><figure class="s4"><button type="button" class="zoom" aria-label="Enlarge: Rabbit boba cup"><img src="img/boba-rabbit.webp" alt="Rabbit boba cup" width="1600" height="1600" loading="lazy" decoding="async"></button></figure><figure class="s4"><button type="button" class="zoom" aria-label="Enlarge: Elephant boba cup"><img src="img/boba-elephant.webp" alt="Elephant boba cup" width="1600" height="1600" loading="lazy" decoding="async"></button></figure><figure class="s4"><button type="button" class="zoom" aria-label="Enlarge: Panda boba cup"><img src="img/boba-panda.webp" alt="Panda boba cup" width="1600" height="1600" loading="lazy" decoding="async"></button></figure><figure class="s4"><button type="button" class="zoom" aria-label="Enlarge: Mouse boba cup"><img src="img/boba-mouse.webp" alt="Mouse boba cup" width="1600" height="1600" loading="lazy" decoding="async"></button></figure><figure class="s4"><button type="button" class="zoom" aria-label="Enlarge: Sloth boba cup"><img src="img/boba-sloth.webp" alt="Sloth boba cup" width="1600" height="1600" loading="lazy" decoding="async"></button></figure><figure class="s4"><button type="button" class="zoom" aria-label="Enlarge: Penguin boba cup"><img src="img/boba-penguin.webp" alt="Penguin boba cup" width="1600" height="1600" loading="lazy" decoding="async"></button></figure><figure class="s4"><button type="button" class="zoom" aria-label="Enlarge: Giraffe boba cup"><img src="img/boba-giraffe.webp" alt="Giraffe boba cup" width="1600" height="1600" loading="lazy" decoding="async"></button></figure><figure class="s4"><button type="button" class="zoom" aria-label="Enlarge: Fox boba cup"><img src="img/boba-fox.webp" alt="Fox boba cup" width="1600" height="1600" loading="lazy" decoding="async"></button></figure><figure class="s4"><button type="button" class="zoom" aria-label="Enlarge: Cat boba cup"><img src="img/boba-cat.webp" alt="Cat boba cup" width="1600" height="1600" loading="lazy" decoding="async"></button></figure><figure class="s4"><button type="button" class="zoom" aria-label="Enlarge: Pink koala boba cup"><img src="img/boba-pink-koala.webp" alt="Pink koala boba cup" width="1600" height="1600" loading="lazy" decoding="async"></button></figure><figure class="s4"><button type="button" class="zoom" aria-label="Enlarge: Gray koala boba cup"><img src="img/boba-gray-koala.webp" alt="Gray koala boba cup" width="1600" height="1600" loading="lazy" decoding="async"></button></figure><figure class="s4"><button type="button" class="zoom" aria-label="Enlarge: Unicorn boba cup"><img src="img/boba-unicorn.webp" alt="Unicorn boba cup" width="1600" height="1600" loading="lazy" decoding="async"></button></figure><figure class="s4"><button type="button" class="zoom" aria-label="Enlarge: Duck boba cup"><img src="img/boba-duck.webp" alt="Duck boba cup" width="1600" height="1600" loading="lazy" decoding="async"></button></figure><figure class="s4"><button type="button" class="zoom" aria-label="Enlarge: Dinosaur boba cup"><img src="img/boba-dinosaur.webp" alt="Dinosaur boba cup" width="1600" height="1600" loading="lazy" decoding="async"></button></figure><figure class="s4"><button type="button" class="zoom" aria-label="Enlarge: Realistic boba cups on a table"><img src="img/boba-real-1.webp" alt="Realistic boba cups on a table" width="800" height="800" loading="lazy" decoding="async"></button></figure><figure class="s6"><button type="button" class="zoom" aria-label="Enlarge: Realistic boba cups, front"><img src="img/boba-real-2.webp" alt="Realistic boba cups, front" width="800" height="450" loading="lazy" decoding="async"></button></figure><figure class="s6"><button type="button" class="zoom" aria-label="Enlarge: Realistic boba cups, close"><img src="img/boba-real-3.webp" alt="Realistic boba cups, close" width="800" height="450" loading="lazy" decoding="async"></button></figure></div></section>
+<section class="project" id="game" data-cats="3d" aria-labelledby="game-h"><header class="ph"><h2 id="game-h">Cartoonish game environment</h2><p class="kind">Environment design</p><p class="desc">A personal game environment project.</p></header><div class="grid"><figure class="s12"><button type="button" class="zoom" aria-label="Enlarge: Game environment, wide view"><img src="img/game-1.webp" alt="Game environment, wide view" width="1600" height="900" loading="lazy" decoding="async"></button></figure><figure class="s6"><button type="button" class="zoom" aria-label="Enlarge: Game environment, the glass pod"><img src="img/game-2.webp" alt="Game environment, the glass pod" width="800" height="450" loading="lazy" decoding="async"></button></figure><figure class="s6"><button type="button" class="zoom" aria-label="Enlarge: Game environment, from above"><img src="img/game-3.webp" alt="Game environment, from above" width="800" height="450" loading="lazy" decoding="async"></button></figure></div></section>
+<section class="project" id="esn-motion" data-cats="motion" aria-labelledby="esn-motion-h"><header class="ph"><h2 id="esn-motion-h">ESN Jordan logo reveal</h2><p class="kind">Logo animation</p><p class="desc">A quick logo reveal for Erasmus Student Network Jordan. Play it with sound on.</p></header><div class="grid"><figure class="s12"><video src="video/esn-logo.mp4" poster="img/esn-logo-poster.jpg" width="1600" height="900" controls playsinline preload="none" aria-label="ESN Jordan logo animation"></video></figure><figure class="s6"><button type="button" class="zoom" aria-label="Enlarge: ESN letters forming"><img src="img/esn-still-2.webp" alt="ESN letters forming" width="1600" height="900" loading="lazy" decoding="async"></button></figure><figure class="s6"><button type="button" class="zoom" aria-label="Enlarge: ESN logo, final frame"><img src="img/esn-still-1.webp" alt="ESN logo, final frame" width="1280" height="720" loading="lazy" decoding="async"></button></figure></div></section>
+<section class="project" id="tests" data-cats="3d motion" aria-labelledby="tests-h"><header class="ph"><h2 id="tests-h">Render tests</h2><p class="kind">Look-dev and motion tests</p><p class="desc">Short look-dev and render tests.</p></header><div class="grid"><figure class="s8"><video class="loop" src="video/test-beauty.mp4" poster="img/test-beauty-poster.jpg" width="1600" height="900" muted loop playsinline preload="metadata" aria-label="Iridescent figure, looping render test"></video></figure><figure class="s4 fill"><video class="loop" src="video/test-ring.mp4" poster="img/test-ring-poster.jpg" width="720" height="1280" muted loop playsinline preload="metadata" aria-label="Studded ring, looping render test"></video></figure><figure class="s8"><button type="button" class="zoom" aria-label="Enlarge: Blue monster creatures, render test"><img src="img/test-monsters.webp" alt="Blue monster creatures, render test" width="2000" height="1125" loading="lazy" decoding="async"></button></figure><figure class="s4 fill"><button type="button" class="zoom" aria-label="Enlarge: Panda character, render test"><img src="img/test-panda.webp" alt="Panda character, render test" width="1600" height="1600" loading="lazy" decoding="async"></button></figure></div></section>
+<section class="project" id="space-apps" data-cats="graphic" aria-labelledby="space-apps-h"><header class="ph"><h2 id="space-apps-h">NASA Space Apps Challenge, Ar-Ramtha 2026</h2><p class="kind">Event identity</p><p class="desc">Identity for the local NASA Space Apps hackathon at JUST. I was on the organizing team as the social media designer, and designed the hoodie, badges and welcome cards, stage backdrop, roll-up banner, sponsor post and countdown stories.</p></header><div class="grid"><figure class="s12"><button type="button" class="zoom" aria-label="Enlarge: Space Apps hoodie, front and back"><img src="img/nasa-hoodie.webp" alt="Space Apps hoodie, front and back" width="2000" height="1165" loading="lazy" decoding="async"></button></figure><figure class="s3 fill"><button type="button" class="zoom" aria-label="Enlarge: Roll-up banner, 70 by 200 cm"><img src="img/nasa-rollup.webp" alt="Roll-up banner, 70 by 200 cm" width="560" height="1600" loading="lazy" decoding="async"></button></figure><figure class="s5"><button type="button" class="zoom" aria-label="Enlarge: Hoodie back print, close-up"><img src="img/nasa-hoodie-close.webp" alt="Hoodie back print, close-up" width="2000" height="1714" loading="lazy" decoding="async"></button></figure><figure class="s4 fill"><button type="button" class="zoom" aria-label="Enlarge: Space Apps Ar-Ramtha logo lockup"><img src="img/nasa-logo.webp" alt="Space Apps Ar-Ramtha logo lockup" width="1600" height="1600" loading="lazy" decoding="async"></button></figure><figure class="s3"><button type="button" class="zoom" aria-label="Enlarge: Hoodie print, Neon Yellow"><img src="img/nasa-yellow.webp" alt="Hoodie print, Neon Yellow" width="1219" height="1600" loading="lazy" decoding="async"></button><figcaption>Neon Yellow</figcaption></figure><figure class="s3"><button type="button" class="zoom" aria-label="Enlarge: Hoodie print, Blue Yonder"><img src="img/nasa-blueyonder.webp" alt="Hoodie print, Blue Yonder" width="1219" height="1600" loading="lazy" decoding="async"></button><figcaption>Blue Yonder</figcaption></figure><figure class="s3"><button type="button" class="zoom" aria-label="Enlarge: Hoodie print, Electric Blue"><img src="img/nasa-electric.webp" alt="Hoodie print, Electric Blue" width="1219" height="1600" loading="lazy" decoding="async"></button><figcaption>Electric Blue</figcaption></figure><figure class="s3"><button type="button" class="zoom" aria-label="Enlarge: Hoodie print, Rocket Red"><img src="img/nasa-red.webp" alt="Hoodie print, Rocket Red" width="1219" height="1600" loading="lazy" decoding="async"></button><figcaption>Rocket Red</figcaption></figure><figure class="s12"><button type="button" class="zoom" aria-label="Enlarge: Print sheet with hoodie sizes and placement"><img src="img/nasa-blueprint.webp" alt="Print sheet with hoodie sizes and placement" width="2000" height="1357" loading="lazy" decoding="async"></button></figure><figure class="s3"><button type="button" class="zoom" aria-label="Enlarge: Participant badge"><img src="img/nasa-participant.webp" alt="Participant badge" width="1142" height="1600" loading="lazy" decoding="async"></button></figure><figure class="s3"><button type="button" class="zoom" aria-label="Enlarge: Organizer badge"><img src="img/nasa-organizer.webp" alt="Organizer badge" width="1135" height="1600" loading="lazy" decoding="async"></button></figure><figure class="s3"><button type="button" class="zoom" aria-label="Enlarge: Welcome card, A6"><img src="img/nasa-welcome.webp" alt="Welcome card, A6" width="1135" height="1600" loading="lazy" decoding="async"></button></figure><figure class="s3 fill"><button type="button" class="zoom" aria-label="Enlarge: Sponsor announcement post"><img src="img/nasa-sponsor.webp" alt="Sponsor announcement post" width="1080" height="1350" loading="lazy" decoding="async"></button></figure><figure class="s6"><button type="button" class="zoom" aria-label="Enlarge: Closing ceremony backdrop, 5 by 3 m"><img src="img/nasa-backdrop.webp" alt="Closing ceremony backdrop, 5 by 3 m" width="1500" height="900" loading="lazy" decoding="async"></button></figure><figure class="s6"><button type="button" class="zoom" aria-label="Enlarge: Closing and awards ceremony backdrop"><img src="img/nasa-backdrop-2.webp" alt="Closing and awards ceremony backdrop" width="2000" height="1200" loading="lazy" decoding="async"></button></figure><figure class="s2"><button type="button" class="zoom" aria-label="Enlarge: Arabic countdown story 1"><img src="img/nasa-story-1.webp" alt="Arabic countdown story 1" width="900" height="1600" loading="lazy" decoding="async"></button></figure><figure class="s2"><button type="button" class="zoom" aria-label="Enlarge: Arabic countdown story 2"><img src="img/nasa-story-2.webp" alt="Arabic countdown story 2" width="900" height="1600" loading="lazy" decoding="async"></button></figure><figure class="s2"><button type="button" class="zoom" aria-label="Enlarge: Arabic countdown story 3"><img src="img/nasa-story-3.webp" alt="Arabic countdown story 3" width="900" height="1600" loading="lazy" decoding="async"></button></figure><figure class="s2"><button type="button" class="zoom" aria-label="Enlarge: Arabic countdown story 4"><img src="img/nasa-story-4.webp" alt="Arabic countdown story 4" width="900" height="1600" loading="lazy" decoding="async"></button></figure><figure class="s2"><button type="button" class="zoom" aria-label="Enlarge: Arabic countdown story 5"><img src="img/nasa-story-5.webp" alt="Arabic countdown story 5" width="900" height="1600" loading="lazy" decoding="async"></button></figure><figure class="s2"><button type="button" class="zoom" aria-label="Enlarge: Arabic countdown story 6"><img src="img/nasa-story-6.webp" alt="Arabic countdown story 6" width="900" height="1600" loading="lazy" decoding="async"></button></figure></div></section>
+<section class="project" id="esn-posts" data-cats="graphic" aria-labelledby="esn-posts-h"><header class="ph"><h2 id="esn-posts-h">ESN Jordan posts</h2><p class="kind">Social media</p><p class="desc">Posts and stories for Erasmus Student Network Jordan: events, trips and greetings.</p></header><div class="grid"><figure class="s3"><button type="button" class="zoom" aria-label="Enlarge: Minds and Mysteries game night post"><img src="img/esn-post-6.webp" alt="Minds and Mysteries game night post" width="1280" height="1600" loading="lazy" decoding="async"></button></figure><figure class="s3"><button type="button" class="zoom" aria-label="Enlarge: Ramadan greeting post"><img src="img/esn-post-7.webp" alt="Ramadan greeting post" width="1280" height="1600" loading="lazy" decoding="async"></button></figure><figure class="s3"><button type="button" class="zoom" aria-label="Enlarge: Kuwait National Day pet event post"><img src="img/esn-post-1.webp" alt="Kuwait National Day pet event post" width="640" height="800" loading="lazy" decoding="async"></button></figure><figure class="s3"><button type="button" class="zoom" aria-label="Enlarge: Hike to Saham Al Kfarat post"><img src="img/esn-post-4.webp" alt="Hike to Saham Al Kfarat post" width="640" height="800" loading="lazy" decoding="async"></button></figure><figure class="s3 fill"><button type="button" class="zoom" aria-label="Enlarge: Ice-Breaker event story"><img src="img/esn-post-3.webp" alt="Ice-Breaker event story" width="450" height="800" loading="lazy" decoding="async"></button></figure><figure class="s3"><button type="button" class="zoom" aria-label="Enlarge: Padel and games night story"><img src="img/esn-post-5.webp" alt="Padel and games night story" width="450" height="800" loading="lazy" decoding="async"></button></figure><figure class="s3 fill"><button type="button" class="zoom" aria-label="Enlarge: Wild West trip story"><img src="img/esn-post-8.webp" alt="Wild West trip story" width="886" height="1600" loading="lazy" decoding="async"></button></figure><figure class="s3"><button type="button" class="zoom" aria-label="Enlarge: SEEP 2025 Yerevan moments story"><img src="img/esn-post-9.webp" alt="SEEP 2025 Yerevan moments story" width="900" height="1600" loading="lazy" decoding="async"></button></figure></div></section>
+<section class="project" id="posters" data-cats="graphic" aria-labelledby="posters-h"><header class="ph"><h2 id="posters-h">Posters</h2><p class="kind">Print</p><p class="desc">Typographic and illustrated posters.</p></header><div class="grid"><figure class="s3"><button type="button" class="zoom" aria-label="Enlarge: Van Gogh portrait built from type"><img src="img/poster-1.webp" alt="Van Gogh portrait built from type" width="560" height="800" loading="lazy" decoding="async"></button></figure><figure class="s3"><button type="button" class="zoom" aria-label="Enlarge: Parrot brain typographic poster"><img src="img/poster-2.webp" alt="Parrot brain typographic poster" width="560" height="800" loading="lazy" decoding="async"></button></figure><figure class="s3"><button type="button" class="zoom" aria-label="Enlarge: Brainder, overthinking poster"><img src="img/poster-3.webp" alt="Brainder, overthinking poster" width="560" height="800" loading="lazy" decoding="async"></button></figure><figure class="s3"><button type="button" class="zoom" aria-label="Enlarge: Electronic poster"><img src="img/poster-4.webp" alt="Electronic poster" width="560" height="800" loading="lazy" decoding="async"></button></figure></div></section>
+<section class="project" id="upper" data-cats="graphic" aria-labelledby="upper-h"><header class="ph"><h2 id="upper-h">Upper</h2><p class="kind">App design, 2021 to 2022</p><p class="desc">A place to explore inspirations and discover new ideas. Logo and app screens.</p></header><div class="grid"><figure class="s4 fill"><button type="button" class="zoom" aria-label="Enlarge: Upper logo"><img src="img/upper-logo.webp" alt="Upper logo" width="1515" height="642" loading="lazy" decoding="async"></button></figure><figure class="s2"><button type="button" class="zoom" aria-label="Enlarge: Upper, sign up"><img src="img/upper-1.webp" alt="Upper, sign up" width="369" height="799" loading="lazy" decoding="async"></button></figure><figure class="s2"><button type="button" class="zoom" aria-label="Enlarge: Upper, business account"><img src="img/upper-2.webp" alt="Upper, business account" width="369" height="799" loading="lazy" decoding="async"></button></figure><figure class="s2"><button type="button" class="zoom" aria-label="Enlarge: Upper, pick your interests"><img src="img/upper-3.webp" alt="Upper, pick your interests" width="369" height="800" loading="lazy" decoding="async"></button></figure><figure class="s2"><button type="button" class="zoom" aria-label="Enlarge: Upper, departments"><img src="img/upper-4.webp" alt="Upper, departments" width="369" height="800" loading="lazy" decoding="async"></button></figure></div></section>
+<section class="project" id="sweet" data-cats="graphic" aria-labelledby="sweet-h"><header class="ph"><h2 id="sweet-h">Sweet store logo</h2><p class="kind">Logo design</p><p class="desc">A logo for a sweets store, built on a grid around a hand holding a cookie.</p></header><div class="grid"><figure class="s3"><button type="button" class="zoom" aria-label="Enlarge: Sweet store logo, color"><img src="img/sweet-1.webp" alt="Sweet store logo, color" width="568" height="567" loading="lazy" decoding="async"></button><figcaption>Logo</figcaption></figure><figure class="s3"><button type="button" class="zoom" aria-label="Enlarge: Sweet store logo, rule of thirds"><img src="img/sweet-2.webp" alt="Sweet store logo, rule of thirds" width="568" height="567" loading="lazy" decoding="async"></button><figcaption>Concept</figcaption></figure><figure class="s3"><button type="button" class="zoom" aria-label="Enlarge: Sweet store logo, 16 by 16 grid"><img src="img/sweet-3.webp" alt="Sweet store logo, 16 by 16 grid" width="568" height="567" loading="lazy" decoding="async"></button><figcaption>Grid</figcaption></figure><figure class="s3"><button type="button" class="zoom" aria-label="Enlarge: Sweet store logo, black and white"><img src="img/sweet-4.webp" alt="Sweet store logo, black and white" width="568" height="568" loading="lazy" decoding="async"></button><figcaption>Black and white</figcaption></figure></div></section>
+
+  <section class="about" id="about" aria-labelledby="about-h">
+    <h2 id="about-h">About</h2>
+    <figure class="photo"><img src="img/portrait.webp" alt="Firas Sawalha" width="764" height="764" loading="lazy"></figure>
+    <div class="bio">
+      <p>I studied Design and Visual Communication at Jordan University of Science and Technology (JUST) and graduated with a very good average.</p>
+      <p>Most of my work is 3D: modeling, texturing, lighting and rendering, from characters and creatures to rooms, products and short films. I also animate logos and design print and social media, so a project can go from the first model to the poster and the post that announces it.</p>
+      <dl>
+        <dt>Work</dt>
+        <dd><p>3D artist, ILLUJJIN Studio</p><p>Teaching assistant, Jordan University of Science and Technology</p><p>Freelance graphic, 3D and motion designer</p></dd>
+        <dt>Education</dt>
+        <dd><p>Bachelor’s in Design and Visual Communication, JUST</p></dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-h">
+    <h2 id="contact-h">Get in touch</h2>
+    <a class="mail" href="mailto:firassawalha12@gmail.com">firassawalha12@gmail.com</a>
+    <div class="other">
+      <a href="tel:+962789927639">Call +962 7 8992 7639</a>
+      <a href="https://wa.me/962789927639">Message on WhatsApp</a>
+    </div>
+  </section>
+</main>
+<footer><span>© 2026 Firas Sawalha</span><a href="#top">Back to top</a></footer>
+
+<dialog class="viewer" aria-label="Image viewer">
+  <div class="stage">
+    <div class="top"><span class="vcap"></span><button type="button" class="close">Close</button></div>
+    <div class="imgwrap"></div>
+    <div class="nav"><button type="button" class="prev">Previous</button><button type="button" class="next">Next</button></div>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  // filters
+  var btns=document.querySelectorAll('.filters button');
+  var items=document.querySelectorAll('.index li, .project');
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    var f=b.dataset.f;
+    btns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    items.forEach(function(el){el.hidden = f!=='all' && el.dataset.cats.split(' ').indexOf(f)<0});
+  })});
+
+  // looping render tests: play only when visible, never with reduced motion
+  var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var loops=document.querySelectorAll('video.loop');
+  if(still){loops.forEach(function(v){v.controls=true})}
+  else if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting){var p=e.target.play(); if(p&&p.catch)p.catch(function(){})} else e.target.pause();
+    })},{threshold:.25});
+    loops.forEach(function(v){io.observe(v)});
+  }
+
+  // viewer
+  var dlg=document.querySelector('dialog.viewer');
+  var vimg=document.createElement('img'); dlg.querySelector('.imgwrap').appendChild(vimg); var vcap=dlg.querySelector('.vcap');
+  var list=[], at=0;
+  function show(i){
+    at=(i+list.length)%list.length;
+    var im=list[at];
+    vimg.src=im.currentSrc||im.src; vimg.alt=im.alt; vcap.textContent=im.alt;
+  }
+  document.querySelectorAll('.zoom').forEach(function(z){
+    z.addEventListener('click',function(){
+      var sec=z.closest('.project')||document;
+      list=[].slice.call(sec.querySelectorAll('.zoom img'));
+      show(list.indexOf(z.querySelector('img')));
+      dlg.showModal();
+    });
+  });
+  dlg.querySelector('.close').addEventListener('click',function(){dlg.close()});
+  dlg.querySelector('.prev').addEventListener('click',function(){show(at-1)});
+  dlg.querySelector('.next').addEventListener('click',function(){show(at+1)});
+  dlg.addEventListener('click',function(e){if(e.target===dlg||e.target.classList.contains('imgwrap'))dlg.close()});
+  dlg.addEventListener('keydown',function(e){if(e.key==='ArrowRight')show(at+1);if(e.key==='ArrowLeft')show(at-1)});
+})();
+</script>
+</body>
+</html>
