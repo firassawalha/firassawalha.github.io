@@ -28,14 +28,13 @@
       at = Math.max(0, Math.min(screens.length - 1, k));
       var r = screens[at];
       slides.forEach(function (s, i) { s.hidden = r.indexOf(i) < 0; });
-      if (!instant && !still) { track.classList.remove('in'); void track.offsetWidth; track.classList.add('in'); }
       var a = r[0] + 1, b = r[r.length - 1] + 1;
-      cur.textContent = a === b ? a : a + '–' + b;
-      prev.disabled = at === 0;
-      next.disabled = at === screens.length - 1;
+      if (cur) cur.textContent = a === b ? a : a + '–' + b;
+      if (prev) prev.disabled = at === 0;
+      if (next) next.disabled = at === screens.length - 1;
     }
-    prev.addEventListener('click', function () { show(at - 1); });
-    next.addEventListener('click', function () { show(at + 1); });
+    if (prev) prev.addEventListener('click', function () { show(at - 1); });
+    if (next) next.addEventListener('click', function () { show(at + 1); });
     track.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowRight') { e.preventDefault(); show(at + 1); }
       if (e.key === 'ArrowLeft') { e.preventDefault(); show(at - 1); }
@@ -49,8 +48,42 @@
       x0 = null;
     }, { passive: true });
     var t = 0;
-    window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(layout, 150); });
-    layout();
+    window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(function () { if (car.offsetParent) layout(); }, 150); });
+    car._layout = layout;
+    if (car.offsetParent) layout();
+  });
+
+  // Sets inside a project: tabs switch which set is shown.
+  document.querySelectorAll('.tabs').forEach(function (list) {
+    var tabs = [].slice.call(list.querySelectorAll('.tab'));
+    function select(tab, focus) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        var panel = document.getElementById(t.getAttribute('aria-controls'));
+        panel.hidden = !on;
+        if (on) {
+          var car = panel.querySelector('.car');
+          if (car && car._layout) car._layout();
+        } else {
+          panel.querySelectorAll('video').forEach(function (v) { v.pause(); });
+        }
+      });
+      if (focus) tab.focus();
+      tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { select(t); });
+      t.addEventListener('keydown', function (e) {
+        var j = null;
+        if (e.key === 'ArrowRight') j = (i + 1) % tabs.length;
+        if (e.key === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
+        if (e.key === 'Home') j = 0;
+        if (e.key === 'End') j = tabs.length - 1;
+        if (j !== null) { e.preventDefault(); select(tabs[j], true); }
+      });
+    });
   });
 
   // Looping videos play only while visible, never with reduced motion.
