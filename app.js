@@ -1,69 +1,56 @@
 (function () {
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Carousels: arrows, swipe (native scroll), keyboard, counter.
+  // Carousels: each screen shows the pages that fit, centred; arrows, swipe and keys move a screen at a time.
   document.querySelectorAll('.car').forEach(function (car) {
     var track = car.querySelector('.track');
     var slides = [].slice.call(track.children);
     var prev = car.querySelector('.prev');
     var next = car.querySelector('.next');
     var cur = car.querySelector('.cur');
-    function index() {
-      var x = track.scrollLeft, best = 0, d = Infinity;
+    var screens = [], at = 0;
+    function layout() {
+      var keep = slides[(screens[at] || [0])[0]] ? (screens[at] || [0])[0] : 0;
+      slides.forEach(function (s) { s.hidden = false; });
+      var w = track.clientWidth, gap = parseFloat(getComputedStyle(track).columnGap) || 14;
+      screens = []; var row = [], sum = 0;
       slides.forEach(function (s, i) {
-        var dd = Math.abs(s.offsetLeft - track.offsetLeft - x);
-        if (dd < d) { d = dd; best = i; }
+        var sw = s.getBoundingClientRect().width;
+        if (row.length && sum + gap + sw > w + 1) { screens.push(row); row = []; sum = 0; }
+        sum += (row.length ? gap : 0) + sw; row.push(i);
       });
-      return best;
+      if (row.length) screens.push(row);
+      at = 0;
+      screens.forEach(function (r, k) { if (r.indexOf(keep) > -1) at = k; });
+      show(at, true);
     }
-    function visible() {
-      // which slides sit fully inside the frame; the rest are hidden so nothing is cut at the edges
-      var l = track.scrollLeft, r = l + track.clientWidth, list = [];
-      slides.forEach(function (s, i) {
-        var a = s.offsetLeft - track.offsetLeft, b = a + s.offsetWidth;
-        var full = a >= l - 2 && b <= r + 2;
-        s.classList.toggle('off', !full);
-        if (full) list.push(i);
-      });
-      return list;
+    function show(k, instant) {
+      at = Math.max(0, Math.min(screens.length - 1, k));
+      var r = screens[at];
+      slides.forEach(function (s, i) { s.hidden = r.indexOf(i) < 0; });
+      if (!instant && !still) { track.classList.remove('in'); void track.offsetWidth; track.classList.add('in'); }
+      var a = r[0] + 1, b = r[r.length - 1] + 1;
+      cur.textContent = a === b ? a : a + '–' + b;
+      prev.disabled = at === 0;
+      next.disabled = at === screens.length - 1;
     }
-    function atEnd() { return track.scrollLeft + track.clientWidth >= track.scrollWidth - 4; }
-    function update() {
-      var v = visible();
-      var first = v.length ? v[0] : index(), last = v.length ? v[v.length - 1] : first;
-      cur.textContent = (last > first ? (first + 1) + '–' + (last + 1) : first + 1);
-      prev.disabled = track.scrollLeft <= 4;
-      next.disabled = atEnd();
-    }
-    function go(i) {
-      i = Math.max(0, Math.min(slides.length - 1, i));
-      track.scrollTo({ left: slides[i].offsetLeft - track.offsetLeft, behavior: still ? 'auto' : 'smooth' });
-    }
-    function step(dir) {
-      var v = visible();
-      if (!v.length) { go(index() + dir); return; }
-      if (dir > 0) { go(v[v.length - 1] + 1); return; }
-      // back: find the earliest slide whose page still fits ending at the current first one
-      var first = v[0], w = track.clientWidth, start = first - 1, sum = 0;
-      if (start < 0) return;
-      var gap = 14;
-      for (var i = first - 1; i >= 0; i--) {
-        sum += slides[i].offsetWidth + (sum ? gap : 0);
-        if (sum > w + 2) break;
-        start = i;
-      }
-      go(start);
-    }
-    prev.addEventListener('click', function () { step(-1); });
-    next.addEventListener('click', function () { step(1); });
+    prev.addEventListener('click', function () { show(at - 1); });
+    next.addEventListener('click', function () { show(at + 1); });
     track.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
-      if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); show(at + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); show(at - 1); }
     });
-    var raf = 0;
-    track.addEventListener('scroll', function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); }, { passive: true });
-    window.addEventListener('resize', update);
-    update();
+    var x0 = null, y0 = null;
+    track.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    track.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(at + (dx < 0 ? 1 : -1));
+      x0 = null;
+    }, { passive: true });
+    var t = 0;
+    window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(layout, 150); });
+    layout();
   });
 
   // Looping videos play only while visible, never with reduced motion.
