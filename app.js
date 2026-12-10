@@ -44,6 +44,16 @@
     loops.forEach(function (v) { io.observe(v); });
   }
 
+  // Showreel: autoplays muted; a pause button, and it stays still for reduced motion.
+  var reel = document.querySelector('.reel-v');
+  var rb = document.querySelector('.reel-btn');
+  if (reel && rb) {
+    function setBtn() { var paused = reel.paused; rb.textContent = paused ? 'Play' : 'Pause'; rb.setAttribute('aria-pressed', paused ? 'true' : 'false'); }
+    if (still) { reel.removeAttribute('autoplay'); reel.pause(); }
+    rb.addEventListener('click', function () { if (reel.paused) { var p = reel.play(); if (p && p.catch) p.catch(function () {}); } else reel.pause(); });
+    reel.addEventListener('play', setBtn); reel.addEventListener('pause', setBtn); setBtn();
+  }
+
   // Viewer: full-size image, previous and next within the project.
   var dlg = document.querySelector('dialog.viewer');
   if (!dlg) return;
