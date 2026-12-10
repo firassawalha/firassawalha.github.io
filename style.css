@@ -76,7 +76,7 @@ a:hover{text-decoration-color:var(--pencil);text-decoration-thickness:2px}
 .sl{transition:opacity .25s}
 .sl.off{opacity:0;pointer-events:none}
 .sl figcaption{font-size:14px;color:var(--ink-2);padding-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ctrl{display:flex;align-items:center;gap:14px;margin-top:10px}
+.ctrl{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:10px}
 .arr{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer;padding:0;transition:background-color .15s,color .15s,opacity .15s}
 .arr svg{width:22px;height:22px}
 .arr:hover{background:var(--ink);color:var(--paper)}
